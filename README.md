@@ -31,10 +31,35 @@ Open Network Sniffing - Use a trusted VPN whenever connecting to public Wi-Fi in
 
 ## How to start local server
 
-To start enter
+### To start server enter
 
 ```bash
 cd Server
 py -m pip install -r requirements.txt
 py server.py
 ```
+
+### To push changes
+
+```bash
+cd "/c/!RiShI/Hackers room"
+
+git add -A                      
+git commit -m "describe change" 
+git push                        
+```
+
+### To pull and push changes to the other side
+```bash
+gh repo add-collaborator RojGit/hackers-room THEIR_USERNAME --permission push
+
+git clone https://github.com/RojGit/hackers-room.git    
+cd hackers-room
+
+git add -A
+git commit -m "Change summary"
+git push                                               
+
+git pull        
+git push
+```        
