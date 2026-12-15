@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#092328">
+    <title>Hacker's Room // Website Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="website">
+    <canvas id="rain" class="rain" aria-hidden="true"></canvas>
+    <div class="scanlines" id="scanlines" aria-hidden="true"></div>
+
+    <section class="screen" id="websiteApp">
+      <header class="topbar">
+        <div class="brand">
+          <a class="btn menu-back" href="index.html">◄ MENU</a>
+          <span class="brand-mark">⬢</span>
+          <span><span class="brand-name">HACKER'S ROOM</span><span class="brand-sub">// WEBSITE EXPLOIT LAB</span></span>
+        </div>
+        <span class="meter clock" id="webClock">--:--:--</span>
+      </header>
+
+      <!-- step 1: enter URL -->
+      <div class="entry" id="webEntry">
+        <h2 class="entry-title">TARGET ACQUISITION</h2>
+        <p class="entry-sub">Enter the URL of the website you want to (pretend to) breach.</p>
+        <form class="entry-form" id="webForm" autocomplete="off">
+          <span class="entry-prompt">https://</span>
+          <input class="entry-input" id="webUrl" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" aria-label="website url">
+          <button class="btn entry-btn" type="submit">◈ INFILTRATE</button>
+        </form>
+        <p class="entry-note" id="webError" hidden></p>
+        <p class="entry-fine">Only a DNS lookup for the IP is real; the site is shown as a simulated render, and all findings/credentials are fabricated.</p>
+      </div>
+
+      <!-- step 2: loading -->
+      <div class="loading" id="webLoading" hidden>
+        <div class="loading-card">
+          <div class="loading-title" id="webLoadTitle">COLLECTING PAGE DATA…</div>
+          <div class="loading-bar"><i id="webLoadBar"></i></div>
+          <pre class="loading-stream" id="webLoadStream"></pre>
+        </div>
+      </div>
+
+      <!-- step 3: split stage -->
+      <div class="split" id="webStage" hidden>
+        <section class="split-site">
+          <div class="split-chrome">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url-pill" id="webAddr">https://…</span>
+            <button class="url-open" id="webOpen" type="button">OPEN ↗</button>
+          </div>
+          <div class="site-mock" id="webMock"></div>
+          <p class="frame-note">Simulated render — most sites block live embedding. Click <b>OPEN ↗</b> to view the real site in a new tab.</p>
+        </section>
+        <section class="split-term">
+          <div class="info-strip" id="webInfo"></div>
+          <pre class="stage-term" id="webTerm"></pre>
+          <form class="stage-input" id="webCmdForm" autocomplete="off">
+            <label class="prompt" id="webPrompt" for="webCmd">root@lab:~#</label>
+            <input class="stage-cmd" id="webCmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command input">
+          </form>
+          <div class="web-steps">
+            <div class="steps-title">EXPLOIT STEPS</div>
+            <ol class="steps-list" id="webSteps"></ol>
+          </div>
+          <div class="stage-foot" id="webFoot"></div>
+        </section>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#092328">
+    <title>Hacker's Room // Device Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="device">
+    <canvas id="rain" class="rain" aria-hidden="true"></canvas>
+    <div class="scanlines" id="scanlines" aria-hidden="true"></div>
+
+    <section class="screen" id="deviceApp">
+      <header class="topbar">
+        <div class="brand">
+          <a class="btn menu-back" href="index.html">◄ MENU</a>
+          <span class="brand-mark">⬢</span>
+          <span><span class="brand-name">HACKER'S ROOM</span><span class="brand-sub">// DEVICE EXPLOIT LAB</span></span>
+        </div>
+        <span class="meter clock" id="devClock">--:--:--</span>
+      </header>
+
+      <!-- step 1: scan + pick -->
+      <div class="entry" id="devScan">
+        <h2 class="entry-title">NEARBY DEVICES</h2>
+        <p class="entry-sub">Scan for real devices on your network and paired over Bluetooth, then click one to inspect it.</p>
+        <button class="btn entry-btn" id="devScanBtn" type="button">◈ SCAN FOR DEVICES</button>
+        <ul class="device-list" id="devList"><li class="empty">No scan yet.</li></ul>
+        <div class="dev-selected" id="devSelected" hidden></div>
+      </div>
+
+      <!-- step 2: loading -->
+      <div class="loading" id="devLoading" hidden>
+        <div class="loading-card">
+          <div class="loading-title" id="devLoadTitle">COLLECTING DEVICE DATA…</div>
+          <div class="loading-bar"><i id="devLoadBar"></i></div>
+          <pre class="loading-stream" id="devLoadStream"></pre>
+        </div>
+      </div>
+
+      <!-- step 3: terminal -->
+      <div class="dev-stage" id="devStage" hidden>
+        <aside class="dev-info" id="devInfo"></aside>
+        <section class="split-term">
+          <pre class="stage-term" id="devTerm"></pre>
+          <form class="stage-input" id="devCmdForm" autocomplete="off">
+            <label class="prompt" id="devPrompt" for="devCmd">root@lab:~#</label>
+            <input class="stage-cmd" id="devCmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command input">
+          </form>
+          <div class="web-steps">
+            <div class="steps-title">EXPLOIT STEPS</div>
+            <ol class="steps-list" id="devSteps"></ol>
+          </div>
+          <div class="stage-foot" id="devFoot"></div>
+        </section>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#092328">
+    <title>Hacker's Room // Wi-Fi Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="wifi">
+    <canvas id="rain" class="rain" aria-hidden="true"></canvas>
+    <div class="scanlines" id="scanlines" aria-hidden="true"></div>
+
+    <section class="screen" id="wifiApp">
+      <header class="topbar">
+        <div class="brand">
+          <a class="btn menu-back" href="index.html">◄ MENU</a>
+          <span class="brand-mark">⬢</span>
+          <span>
+            <span class="brand-name">HACKER'S ROOM</span>
+            <span class="brand-sub">// WI-FI PENETRATION LAB</span>
+          </span>
+        </div>
+        <div class="top-meters">
+          <span class="meter"><span class="meter-k">CPU</span><span id="mCpu">--</span></span>
+          <span class="meter"><span class="meter-k">MEM</span><span id="mMem">--</span></span>
+          <span class="meter"><span class="meter-k">LINK</span><span id="mLink" class="bad">OFFLINE</span></span>
+          <span class="meter"><span class="meter-k">BREACHED</span><span id="mBreached">0 / 0</span></span>
+          <span class="meter clock" id="clock">--:--:--</span>
+        </div>
+      </header>
+
+      <div class="howto">
+        <strong>MISSION</strong>
+        <span class="step"><b>1</b> SCAN for nearby targets</span>
+        <span class="step"><b>2</b> Pick a target — <span class="c-red">red = weak</span></span>
+        <span class="step"><b>3</b> Launch the attack that fits its flaw</span>
+        <span class="step"><b>4</b> Read the DEFENSE and harden your own router</span>
+        <button class="btn btn-scan" id="scanBtn" type="button">◈ INITIATE SCAN</button>
+      </div>
+
+      <main class="desktop">
+        <section class="col col-left">
+          <section class="win" id="winTargets">
+            <div class="win-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="win-title">root@lab: ~/targets</span>
+              <span class="win-status" id="targetsStatus">IDLE</span>
+            </div>
+            <div class="win-body">
+              <ul class="target-list" id="targetList">
+                <li class="empty">Run a scan to populate nearby targets…</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="win" id="winRadar">
+            <div class="win-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="win-title">proximity radar</span>
+              <span class="win-status">EST. FROM SIGNAL</span>
+            </div>
+            <div class="win-body radar-body">
+              <canvas id="radar" class="radar-canvas" width="300" height="300"></canvas>
+              <p class="radar-note" id="radarNote">Distance is estimated from signal strength (not GPS). Direction is arbitrary — it only spreads the dots out.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="col col-right">
+          <section class="win" id="winVuln">
+            <div class="win-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="win-title">vulnerability index</span>
+              <span class="win-status">EASIEST → HARDEST</span>
+            </div>
+            <div class="win-body">
+              <div class="vuln-chart" id="vulnChart"><p class="empty">No data yet.</p></div>
+            </div>
+          </section>
+
+          <section class="win win-console" id="winConsole">
+            <div class="win-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="win-title">attack console</span>
+              <span class="win-status" id="consoleStatus">NO TARGET</span>
+            </div>
+            <div class="win-body">
+              <div class="target-head" id="targetHead">
+                <p class="pick-hint">Select a target from the list or radar to begin.</p>
+              </div>
+              <div class="method-grid" id="methodGrid"></div>
+              <pre class="terminal" id="terminal"><span class="t-dim">// attack output will appear here</span></pre>
+              <div class="result" id="result" hidden></div>
+              <div class="defense" id="defense" hidden></div>
+            </div>
+          </section>
+
+          <section class="win" id="winLog">
+            <div class="win-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="win-title">mission log</span>
+              <span class="win-status live">LIVE</span>
+            </div>
+            <div class="win-body">
+              <div class="log" id="log" aria-live="polite"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </section>
+
+    <!-- Wi-Fi full-screen attack stage -->
+    <div class="stage" id="stage" hidden>
+      <div class="stage-head">
+        <span class="stage-mark">⬢</span>
+        <span class="stage-title" id="stageTitle">ATTACK</span>
+        <span class="stage-target" id="stageTarget"></span>
+        <button class="btn stage-abort" id="stageAbort" type="button">✕ ABORT</button>
+      </div>
+      <div class="stage-grid">
+        <aside class="stage-visuals" id="stageVisuals"></aside>
+        <section class="stage-main">
+          <pre class="stage-term" id="stageTerm"></pre>
+          <form class="stage-input" id="stageForm" autocomplete="off">
+            <label class="prompt" id="stagePrompt" for="stageCmd">root@lab:~#</label>
+            <input class="stage-cmd" id="stageCmd" type="text" autocomplete="off"
+                   autocapitalize="off" spellcheck="false" aria-label="command input">
+          </form>
+        </section>
+        <aside class="stage-steps">
+          <div class="steps-title">MISSION STEPS</div>
+          <ol class="steps-list" id="stageSteps"></ol>
+          <div class="steps-help">Type the command for the current step (▶). Click a step to copy it into the prompt. Commands: <b>help</b>, <b>clear</b>, <b>exit</b>.</div>
+        </aside>
+      </div>
+      <div class="stage-foot" id="stageFoot"></div>
+    </div>
+  </body>
+</html>
