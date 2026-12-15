@@ -1,6 +1,6 @@
 # Hacker's Room — Technical Details
 
-A complete, no-hidden-corners reference for this codebase: architecture, every file,
+A complete, reference for this codebase: architecture, every file,
 every major function, the data flow, the safety model, and the known loose ends.
 
 > **What it is:** an offline, educational hacking **simulator**. It looks like a Linux
