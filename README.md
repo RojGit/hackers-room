@@ -134,7 +134,7 @@ git push
 git pull
 git push
 ```
-
+Thank you for Roshan to help contribute to this project and other teachers and friends
 ---
 
 > **Use it responsibly.** The skills shown here are real; using them against networks,
