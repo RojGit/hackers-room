@@ -208,15 +208,23 @@ py server.py                            # serves http://127.0.0.1:8765/
 
 ---
 
-## 10. Known loose ends (nothing affects safety or breaks the labs)
+## 10. Known loose ends
 
-1. **Radar colors** still use the old neon palette (drawn in JS via `SEV_COLOR` / the sweep gradient, not covered by the CSS retheme).
-2. **KRACK decrypt panel** renders empty: `adjudicate` resolves KRACK as `outcome:"win"` (reveals the password), which sets `result.secret` and leaves `result.loot = None`, but the KRACK stage animation and the `key === "krack"` reveal text both read `loot`. The password reveal still works; only the decrypt animation is starved.
-3. **Device LAN icon mismatch:** the icon check is `d.link === "WiFi"`, but ARP devices use `link === "Wi-Fi/LAN"`, so LAN devices get the `◈` glyph instead of the `≋` wave.
-4. **Dead/legacy code:** `sim.device_list` / `sim.device_target` (old random-device system, superseded by the real device scan), and `website_target`'s `open_ports` / `popularity` / `rank` fields are computed but unused.
-5. **Startup banner** prints `"Nightwatch is serving…"` — a leftover name from an earlier version.
-6. **`_OUI` oddity:** one key is the slice literal `"e0987654"[:6]`.
-7. **Hackbot is a free-*trial* font** committed to the repo — fine for private/personal use; check its license before making the repo public.
+A round of bug-fixing resolved the items that used to live here:
+
+- ✅ **KRACK decrypt panel** — `adjudicate` now attaches `loot` on the KRACK win, so the decrypt stream animates again (the password is still revealed at the end).
+- ✅ **Device LAN icon** — the icon check is now `d.link === "Bluetooth" ? "◈" : "≋"`, so LAN devices get the wave glyph.
+- ✅ **Radar colors** — `SEV_COLOR`, the "you" dot, the sweep gradient and labels now use the palette instead of the old neon hexes.
+- ✅ **Dead/legacy code removed** — `sim.device_list`, `sim.device_target`, `_DEVICE_NAMES`, `_DEVICE_OS`, and `website_target`'s unused `open_ports`/`popularity`/`rank` fields are gone.
+- ✅ **Startup banner** now reads "Hacker's Room is serving…".
+- ✅ **`_OUI`** — the `"e0987654"[:6]` slice literal and the duplicate multicast prefix were cleaned up.
+- ✅ **Website preview caption** now describes the live/proxy behaviour accurately.
+- ✅ **Website error** — a failed `/api/website` fetch now shows a clear "is the server running / open via http://127.0.0.1:8765" message instead of a raw "Failed to fetch".
+
+Remaining, by design (not bugs):
+
+- **Hackbot is a free-*trial* font** committed to the repo — fine for private/personal use; check its license before making the repo public.
+- **Single-user assumption** — `_secret_map` / `_device_map` are global and reset on each scan, so two browser tabs scanning at once can race. Fine for local single-user use.
 
 ---
 

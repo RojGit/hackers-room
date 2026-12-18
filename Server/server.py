@@ -652,7 +652,7 @@ def website_recon(url):
 _OUI = {
     "b8fbb3": "TP-Link", "fc9f2a": "Xiaomi", "201e88": "Intel", "2c1b1f": "Intel",
     "a4c138": "Telink", "d83134": "Roku", "f0ef86": "Google", "3c5ab4": "Google",
-    "ac63be": "Amazon", "44650d": "Amazon", "e0987654"[:6]: "Apple", "a85e45": "Apple",
+    "ac63be": "Amazon", "44650d": "Amazon", "3c0630": "Apple", "a85e45": "Apple",
     "7c2ebd": "Samsung", "d0176a": "Samsung", "001a11": "Google", "b827eb": "Raspberry Pi",
     "dca632": "Raspberry Pi", "e4e0a6": "TP-Link", "503eaa": "Realtek", "c46e1f": "TP-Link",
     "005056": "VMware", "001c42": "Parallels", "f4f5e8": "Google", "9c8e99": "HP",
@@ -688,7 +688,7 @@ def _parse_arp_devices():
         # skip broadcast / multicast / self-noise
         if ip.endswith(".255") or ip.startswith(("224.", "239.", "255.")):
             continue
-        if head in ("ffffffffffff",) or head.startswith(("0100 5e".replace(" ", ""), "3333", "01005e")):
+        if head in ("ffffffffffff",) or head.startswith(("01005e", "3333")):
             continue
         if mac in seen:
             continue
@@ -804,7 +804,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             body = None
         if body is None:
             body = (b"<!doctype html><meta charset=utf-8>"
-                    b"<body style='margin:0;font:14px monospace;background:#04110c;color:#7CFBA6;"
+                    b"<body style='margin:0;font:14px monospace;background:#071a1d;color:#8bbb92;"
                     b"display:flex;align-items:center;justify-content:center;height:100vh'>"
                     b"Could not load this page for preview. Use OPEN &#8599; to view it live.</body>")
         self.send_response(200)
@@ -896,7 +896,7 @@ def main():
         print(f"Port {PORT} is already in use: another copy of server.py is probably running.")
         print("Stop it (Ctrl+C in its window) and start this one again.")
         raise SystemExit(1)
-    print(f"Nightwatch is serving on http://{HOST}:{PORT}/ (loopback only)")
+    print(f"Hacker's Room is serving on http://{HOST}:{PORT}/ (loopback only)")
     print("Press Ctrl+C to stop.")
     server.serve_forever()
 

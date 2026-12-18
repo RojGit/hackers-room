@@ -325,6 +325,10 @@ def adjudicate(secret_entry, method):
     if outcome == "win":
         result["success"] = True
         result["secret"] = secret_entry.get("secret")
+        # KRACK decrypts traffic on the way to leaking the passphrase, so the stage
+        # animation also needs the captured stream to display.
+        if method == "krack":
+            result["loot"] = secret_entry.get("loot")
     elif outcome == "loot":
         result["success"] = True
         result["loot"] = secret_entry.get("loot")
@@ -345,14 +349,12 @@ _FIRST = ["admin", "root", "webadmin", "sysop", "manager", "operator", "superuse
 
 
 def website_target(host, ip):
-    """Fabricate (deterministically) the 'findings' for a simulated website hack."""
+    """Fabricate (deterministically) the admin 'findings' for a simulated website hack.
+
+    Only admin_user / admin_pass / db are always used; server / stack are used by the
+    server's offline fallback when the live fetch fails.
+    """
     rng = _rng("web:" + (host or "site"))
-    # a plausibly trending popularity series (relative monthly visits)
-    base = rng.randrange(40, 400)
-    series, cur = [], base
-    for _ in range(12):
-        cur = max(10, int(cur * (0.88 + rng.random() * 0.4)))
-        series.append(cur)
     user = rng.choice(_FIRST)
     pw_styles = [
         f"{user}{rng.randrange(1, 9999)}",
@@ -365,9 +367,6 @@ def website_target(host, ip):
         "ip": ip,
         "server": rng.choice(_SERVERS),
         "stack": rng.choice(_STACKS),
-        "open_ports": sorted(rng.sample([21, 22, 25, 80, 110, 143, 443, 3306, 8080, 8443], 4)),
-        "popularity": series,
-        "rank": rng.randrange(1200, 9_900_000),
         "admin_user": user,
         "admin_pass": rng.choice(pw_styles),
         "db": rng.choice(["wp_users", "accounts", "app_db", "members", "cms_admin"]),
@@ -375,54 +374,6 @@ def website_target(host, ip):
 
 
 # ====================================================================== DEVICE
-_DEVICE_NAMES = [
-    "Galaxy-S23", "iPhone-14", "Redmi-Note-12", "JBL-Flip-6", "boAt-Airdopes",
-    "MI-Band-7", "HP-LaserJet", "Echo-Dot", "OnePlus-11", "Pixel-7",
-    "Sony-WH1000", "Lenovo-Laptop", "Fire-TV-Stick", "Ring-Doorbell",
-    "Samsung-TV", "Canon-Printer", "Realme-Buds", "Nest-Cam",
-]
-_DEVICE_OS = ["Android 13", "Android 14", "iOS 17", "RTOS 2.1", "Linux 5.15",
-              "FreeRTOS", "WebOS 6", "Fire OS 8"]
-
-
-def device_list(n=6):
-    """Return n discoverable devices — only id + display name are exposed."""
-    rng = random.Random()  # fresh each scan so the list feels live
-    names = rng.sample(_DEVICE_NAMES, min(n, len(_DEVICE_NAMES)))
-    out = []
-    for name in names:
-        suffix = "".join(rng.choice("0123456789ABCDEF") for _ in range(4))
-        dev_id = f"{name}-{suffix}".lower()
-        out.append({"id": dev_id, "name": name,
-                    "link": rng.choice(["BT", "BT", "WiFi"])})
-    return out
-
-
-def device_target(dev_id):
-    """Fabricate (deterministically) the data + credentials for one device."""
-    rng = _rng("dev:" + (dev_id or "device"))
-    name = (dev_id or "device").rsplit("-", 1)[0]
-    mac = ":".join("%02X" % rng.randrange(0, 256) for _ in range(6))
-    pin = "".join(str(rng.randrange(10)) for _ in range(rng.choice([4, 6])))
-    pw_styles = [
-        f"{name.lower()}{rng.randrange(1, 999)}",
-        f"{rng.choice(_WORDS)}{rng.randrange(10, 99)}",
-        rng.choice(_COMMON_WEAK),
-        pin,
-    ]
-    return {
-        "id": dev_id,
-        "name": name,
-        "mac": mac,
-        "os": rng.choice(_DEVICE_OS),
-        "link": rng.choice(["Bluetooth", "Wi-Fi Direct"]),
-        "services": rng.sample(["A2DP", "HID", "SPP", "OBEX", "ftp", "telnet", "adb", "http"], 4),
-        "pin": pin,
-        "password": rng.choice(pw_styles),
-        "default_creds": rng.random() < 0.5,
-    }
-
-
 def device_secret(seed_key):
     """Fabricate (deterministically) just the fake credentials for a REAL device."""
     rng = _rng("devsec:" + (seed_key or "device"))

@@ -910,15 +910,15 @@
     });
   }
 
-  const SEV_COLOR = { trivial: "#ff5d6c", easy: "#ff9d5c", moderate: "#ffd56b", hard: "#5ad1ff", fortified: "#4dffb0" };
+  const SEV_COLOR = { trivial: "#cf7a7a", easy: "#c6a15a", moderate: "#8bbb92", hard: "#6fb3a9", fortified: "#37a676" };
 
   function drawRadar(sweep) {
     const ctx = radar.ctx;
     if (!ctx) return;
     ctx.clearRect(0, 0, 300, 300);
     // rings
-    ctx.strokeStyle = "rgba(47, 174, 122, 0.35)";
-    ctx.fillStyle = "#5f8f7d";
+    ctx.strokeStyle = "rgba(42, 131, 95, 0.35)";
+    ctx.fillStyle = "#6f9a86";
     ctx.font = "8px monospace";
     const ringDist = [5, 15, 40, 120];
     for (const d of ringDist) {
@@ -934,8 +934,8 @@
     // sweep
     if (!reduceMotion) {
       const grad = ctx.createRadialGradient(radar.cx, radar.cy, 0, radar.cx, radar.cy, radar.R);
-      grad.addColorStop(0, "rgba(77,255,176,0.22)");
-      grad.addColorStop(1, "rgba(77,255,176,0)");
+      grad.addColorStop(0, "rgba(55,166,118,0.22)");
+      grad.addColorStop(1, "rgba(55,166,118,0)");
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(radar.cx, radar.cy);
@@ -946,22 +946,22 @@
       ctx.restore();
     }
     // center (you)
-    ctx.fillStyle = "#5ad1ff";
+    ctx.fillStyle = "#6fb3a9";
     ctx.beginPath(); ctx.arc(radar.cx, radar.cy, 3, 0, Math.PI * 2); ctx.fill();
     // dots
     for (const dot of state.radarDots) {
       const sel = dot.id === state.selectedId;
-      const color = SEV_COLOR[dot.t.difficulty] || "#4dffb0";
+      const color = SEV_COLOR[dot.t.difficulty] || "#37a676";
       ctx.fillStyle = color;
       ctx.beginPath(); ctx.arc(dot.x, dot.y, sel ? 5 : 3.2, 0, Math.PI * 2); ctx.fill();
       if (state.breached.has(dot.id)) {
-        ctx.strokeStyle = "#4dffb0";
+        ctx.strokeStyle = "#37a676";
         ctx.beginPath(); ctx.arc(dot.x, dot.y, 7, 0, Math.PI * 2); ctx.stroke();
       }
       if (sel) {
         ctx.strokeStyle = color;
         ctx.beginPath(); ctx.arc(dot.x, dot.y, 9, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#c7f5df";
+        ctx.fillStyle = "#dcefdd";
         ctx.font = "9px monospace";
         const label = (dot.t.ssid || "(hidden)").slice(0, 16);
         ctx.fillText(label, Math.min(dot.x + 8, 300 - label.length * 5), dot.y - 8);
@@ -1115,7 +1115,11 @@
       if (!data.ok) throw new Error(data.error || "recon failed");
     } catch (e) {
       await loadP;
-      err.textContent = (e.message || e); err.hidden = false; showWebStep("webEntry");
+      const msg = (e && e.message) ? e.message : String(e);
+      err.textContent = /failed to fetch|networkerror|load failed/i.test(msg)
+        ? "Couldn't reach the lab server. Make sure server.py is running and that you opened this page at http://127.0.0.1:8765 (not the .html file directly)."
+        : msg;
+      err.hidden = false; showWebStep("webEntry");
       return;
     }
     await loadP;
@@ -1242,7 +1246,7 @@
       for (const d of data.devices) {
         const li = el("li");
         const btn = el("button", "device-item"); btn.type = "button";
-        btn.append(el("span", "dev-ic", d.link === "WiFi" ? "≋" : "◈"));
+        btn.append(el("span", "dev-ic", d.link === "Bluetooth" ? "◈" : "≋"));
         btn.append(el("span", "dev-nm", d.name));
         btn.append(el("span", "dev-lk", d.link));
         btn.addEventListener("click", () => selectDevice(d));
