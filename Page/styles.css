@@ -6,7 +6,6 @@
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/plex-mono-400.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/plex-mono-500.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/plex-mono-600.woff2") format("woff2"); }
-@font-face { font-family: "Hackbot"; font-weight: 400 700; font-style: normal; font-display: swap; src: url("fonts/hackbot.otf") format("opentype"); }
 
 :root {
   color-scheme: dark;
@@ -36,7 +35,7 @@
 
   --ui:   "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --mono: "IBM Plex Mono", "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
-  --display: "Hackbot", "IBM Plex Sans", var(--ui);   /* headline / wordmark face */
+  --display: "IBM Plex Sans", var(--ui);   /* headline / wordmark face */
 
   --radius: 6px;
   --radius-sm: 4px;
@@ -497,7 +496,7 @@ body.stage-open { overflow: hidden; }
 .breach-btn { justify-self: center; padding: 11px 20px; border-color: #5a3134; background: rgba(90,49,52,.35); color: var(--red); }
 .breach-btn:hover { background: rgba(90,49,52,.6); border-color: var(--red); color: var(--red); }
 
-/* ===================== Hackbot display face: wordmarks + headlines ===================== */
+/* ===================== display face: wordmarks + headlines ===================== */
 .brand-name, .start-brand,
 .boot-title, .start-title, .entry-title, .stage-title, .loading-title {
   font-family: var(--display);

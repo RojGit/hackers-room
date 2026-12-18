@@ -112,7 +112,7 @@ Then open **http://127.0.0.1:8765/** in your browser.
 ### To push changes
 
 ```bash
-cd "/c/!RiShI/Hackers-room"
+cd hackers-room      # the project folder
 
 git add -A
 git commit -m "describe change"

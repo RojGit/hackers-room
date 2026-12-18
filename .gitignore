@@ -10,3 +10,6 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# Trial font — not redistributable, kept local only
+Page/fonts/hackbot.otf

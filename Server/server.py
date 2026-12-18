@@ -40,7 +40,6 @@ STATIC_FILES = {
     "/fonts/plex-mono-400.woff2": ("fonts/plex-mono-400.woff2", "font/woff2"),
     "/fonts/plex-mono-500.woff2": ("fonts/plex-mono-500.woff2", "font/woff2"),
     "/fonts/plex-mono-600.woff2": ("fonts/plex-mono-600.woff2", "font/woff2"),
-    "/fonts/hackbot.otf": ("fonts/hackbot.otf", "font/otf"),  # display/wordmark face
 }
 _network_lock = threading.Lock()
 _last_network = {}
