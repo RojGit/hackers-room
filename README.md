@@ -109,6 +109,28 @@ py server.py
 
 Then open **http://127.0.0.1:8765/** in your browser.
 
+## Hosted preview (Vercel)
+
+The project can also be hosted on [Vercel](https://vercel.com) as an online preview,
+with one important limit: **the Wi-Fi and Device labs cannot work on any server.** They
+read *your own computer's* hardware — the Wi-Fi adapter, the ARP cache, paired Bluetooth
+devices — which a cloud server simply does not have. So in the hosted build:
+
+| Lab | Hosted on Vercel | Run locally |
+| --- | --- | --- |
+| Website | ✅ fully works (DNS + live/proxied preview run from the server) | ✅ |
+| Wi-Fi | ⚠️ shows a "run locally" notice | ✅ |
+| Device | ⚠️ shows a "run locally" notice | ✅ |
+
+The hosted Website lab runs from [`api/index.py`](api/index.py) — a self-contained Python
+serverless function (standard library only). Routing and static hosting are set in
+[`vercel.json`](vercel.json); [`.vercelignore`](.vercelignore) keeps the local-only
+backend out of the deploy.
+
+**To deploy:** at [vercel.com/new](https://vercel.com/new), import the
+`RojGit/hackers-room` repository and click **Deploy** — Vercel auto-detects the Python
+function and the config, no build settings needed.
+
 ### To push changes
 
 ```bash

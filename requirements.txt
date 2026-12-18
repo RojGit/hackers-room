@@ -1,0 +1,3 @@
+# The hosted (Vercel) Website-lab function in api/index.py uses the Python
+# standard library only, so there are no third-party dependencies to install.
+# This file's presence tells Vercel to build api/*.py with the Python runtime.

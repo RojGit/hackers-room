@@ -1354,7 +1354,28 @@
   }
 
   // ------------------------------------------------------------ page inits
+  // True only when served from the user's own machine (the local Python app).
+  function isLocalHost() {
+    return ["127.0.0.1", "localhost", "::1", "[::1]", ""].includes(location.hostname);
+  }
+  // Honest banner for the hosted (cloud) build: the Wi-Fi and Device labs read
+  // the visitor's own hardware, which a server does not have, so they only work
+  // when the project is downloaded and run locally.
+  function showCloudNotice(labName) {
+    if (document.querySelector(".cloud-note")) return;
+    const bar = el("div", "cloud-note");
+    bar.append(el("span", "cloud-note-ic", "☁"));
+    bar.append(document.createTextNode(
+      " Hosted preview — the " + labName + " lab reads your own computer's hardware, " +
+      "so it only works when you download the project and run it locally (see the README). " +
+      "The Website lab works right here."));
+    const anchor = document.querySelector(".topbar") || document.querySelector("header");
+    if (anchor) anchor.insertAdjacentElement("afterend", bar);
+    else document.body.insertAdjacentElement("afterbegin", bar);
+  }
+
   function initWifiPage() {
+    if (!isLocalHost()) showCloudNotice("Wi-Fi");
     pollStats(); setInterval(pollStats, 4000);
     setupRadar();
     on("scanBtn", "click", scan);
@@ -1377,6 +1398,7 @@
   }
 
   function initDevicePage() {
+    if (!isLocalHost()) showCloudNotice("Device");
     showDevStep("devScan");
     on("devScanBtn", "click", scanDevices);
   }
